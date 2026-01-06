@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>SpeakMate AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>🎤 SpeakMate AI</h2>
+  <button id="authBtn" onclick="show('login')">Kirish</button>
+</nav>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Inglizcha gapirishni o‘rgan</h1>
+    <p>Sun’iy intellekt bilan speaking mashqlar</p>
+    <button onclick="show('signup')">Boshlash</button>
+  </div>
+</section>
+
+<section id="signup" class="page">
+  <div class="box">
+    <h3>Ro‘yxatdan o‘tish</h3>
+    <input id="su_name" placeholder="Ism">
+    <input id="su_email" placeholder="Email">
+    <input id="su_pass" type="password" placeholder="Parol">
+    <button onclick="signup()">Yuborish</button>
+  </div>
+</section>
+
+<section id="login" class="page">
+  <div class="box">
+    <h3>Kirish</h3>
+    <input id="li_email" placeholder="Email">
+    <input id="li_pass" type="password" placeholder="Parol">
+    <button onclick="login()">Kirish</button>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <h2>Xush kelibsiz, <span id="uname"></span> 👋</h2>
+
+  <div class="stats">
+    <div class="card">Ball<br><b id="points">0</b></div>
+    <div class="card">Daraja<br><b id="level">1</b></div>
+  </div>
+
+  <h3>Mavzuni tanlang</h3>
+  <h3>Mavzular</h3>
+
+
+  <button class="topic" onclick="startAI('travel')">✈️ Travel</button>
+  <button class="topic" onclick="startAI('job')">💼 Job</button>
+</section>
+
+<section id="practice" class="page">
+  <div class="box">
+    <h3 id="aiQuestion">Savol...</h3>
+
+    <button onclick="startVoice()">🎤 Gapirishni boshlash</button>
+    <button onclick="speechSynthesis.cancel()">🔇 Stop AI</button>
+
+    <textarea id="userAnswer" placeholder="Ovozingiz matnga aylanadi..." readonly></textarea>
+
+    <button onclick="analyze()">AI tekshirsin 🤖</button>
+
+    <div id="feedback"></div>
+  </div>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
